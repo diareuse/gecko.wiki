@@ -34,7 +34,7 @@ class InterceptorFactoryDefault(
 }
 ```
 
-## `release` source set
+## `release` source set
 
 > Please follow debug source set's step 6)
 
