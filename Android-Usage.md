@@ -65,7 +65,7 @@ OkHttpClient.Builder()
     .addInterceptor(AnotherInterceptor())
     .addInterceptor(YetAnotherInterceptor())
     // more interceptors here
-    .addInterceptor(InterceptorFactoryDefault(context).get()) // <--
+    .addInterceptor(InterceptorFactoryDefault(context).create()) // <--
     .build()
 ```
 
