@@ -6,7 +6,6 @@ Create a class named `InterceptorFactory` and paste this to the newly created cl
 
 ```kotlin
 abstract class InterceptorFactory {
-    protected abstract val context: Context
     abstract fun create(): Interceptor
 }
 ```
@@ -23,12 +22,10 @@ abstract class InterceptorFactory {
 8) Paste following into the newly created file
 
 ```kotlin
-class InterceptorFactoryDefault(
-    override val context: Context
-) : InterceptorFactory() {
+class InterceptorFactoryDefault : InterceptorFactory() {
 
     override fun create(): Interceptor {
-        return GeckoInterceptor(context.geckoAndroid())
+        return GeckoInterceptor()
     }
 
 }
@@ -44,9 +41,7 @@ class InterceptorFactoryDefault(
 4) Paste following into the newly created file
 
 ```kotlin
-class InterceptorFactoryDefault(
-    override val context: Context
-) : InterceptorFactory() {
+class InterceptorFactoryDefault : InterceptorFactory() {
 
     override fun create(): Interceptor {
         return Interceptor { it.proceed(it.request()) }
@@ -65,7 +60,7 @@ OkHttpClient.Builder()
     .addInterceptor(AnotherInterceptor())
     .addInterceptor(YetAnotherInterceptor())
     // more interceptors here
-    .addInterceptor(InterceptorFactoryDefault(context).create()) // <--
+    .addInterceptor(InterceptorFactoryDefault().create()) // <--
     .build()
 ```
 
